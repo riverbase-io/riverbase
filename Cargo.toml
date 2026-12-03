@@ -135,8 +135,8 @@ path = "../river-reed"
 [workspace.dependencies.riverbase_task]
 path = "crates/riverbase_task"
 
-[workspace.dependencies.river_ground]
-path = "../river-ground"
+[workspace.dependencies.river_basin]
+path = "../river-basin"
 
 [workspace.dependencies.garde]
 default-features = false
