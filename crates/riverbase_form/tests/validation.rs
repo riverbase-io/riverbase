@@ -24,6 +24,7 @@ fn applicant_form() -> FormSpec {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn text_input_validation_passes() {
     let path = form_app_dir().join("elements/text_input.hcl");
     let spec = load_element_from_path(&path).unwrap();
@@ -31,6 +32,7 @@ fn text_input_validation_passes() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn text_input_validation_rejects_pattern() {
     let path = form_app_dir().join("elements/text_input.hcl");
     let spec = load_element_from_path(&path).unwrap();
@@ -39,6 +41,7 @@ fn text_input_validation_rejects_pattern() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn text_input_constraint_rejects_blank() {
     let path = form_app_dir().join("elements/text_input.hcl");
     let spec = load_element_from_path(&path).unwrap();
@@ -47,6 +50,7 @@ fn text_input_constraint_rejects_blank() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn form_constraint_expr_and_schema() {
     let form = applicant_form();
     let elements = example_elements();

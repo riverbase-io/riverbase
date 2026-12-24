@@ -21,9 +21,6 @@ pub mod postgres;
 #[cfg(feature = "cli")]
 pub mod cli;
 
-#[cfg(feature = "dgen")]
-pub mod render;
-
 pub use code::{validate_key, KEY_LEN, KEY_PATTERN};
 pub use registry::{
     bind_registry_pool, document_registry, element_registry, form_registry, register_all_from_base,
