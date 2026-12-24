@@ -24,6 +24,7 @@ fn load_form_app() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn generates_loan_application_from_template() {
     load_form_app();
     let template = document_registry()

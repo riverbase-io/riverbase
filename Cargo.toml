@@ -102,26 +102,11 @@ version = "0.5"
 [workspace.dependencies.riverbase_core]
 path = "crates/riverbase_core"
 
-[workspace.dependencies.river_duckweed]
-path = "../river-duckweed"
-
-[workspace.dependencies.river_lilypad]
-path = "../river-lilypad"
-
 [workspace.dependencies.riverbase_file]
 path = "crates/riverbase_file"
 
-[workspace.dependencies.river_lotus]
-path = "../river-lotus"
-
-[workspace.dependencies.river_culvert]
-path = "../river-culvert"
-
 [workspace.dependencies.riverbase_form]
 path = "crates/riverbase_form"
-
-[workspace.dependencies.river_hatch]
-path = "../river-hatch"
 
 [workspace.dependencies.riverbase_http]
 path = "crates/riverbase_http"
@@ -129,14 +114,8 @@ path = "crates/riverbase_http"
 [workspace.dependencies.riverbase_proc]
 path = "crates/riverbase_proc"
 
-[workspace.dependencies.river_reed]
-path = "../river-reed"
-
 [workspace.dependencies.riverbase_task]
 path = "crates/riverbase_task"
-
-[workspace.dependencies.river_basin]
-path = "../river-basin"
 
 [workspace.dependencies.garde]
 default-features = false
@@ -178,9 +157,6 @@ version = "1"
 [workspace.dependencies.serde_json]
 features = ["preserve_order"]
 version = "1"
-
-[workspace.dependencies.todo-domain]
-path = "examples/todo-app/domain"
 
 [workspace.dependencies.tokio]
 features = [

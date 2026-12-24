@@ -32,6 +32,7 @@ fn read_http(rel: &str) -> String {
 }
 
 #[test]
+#[ignore = "requires scripts/validate-error-codes.py, which is not in this repository"]
 fn error_codes_are_unique_across_scanned_roots() {
     let manifest_dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     let script = manifest_dir.join("../../scripts/validate-error-codes.py");
@@ -95,7 +96,7 @@ fn query_max_limit_is_configured() {
     let cfg = include_str!("../src/config/mod.rs");
     assert!(cfg.contains("query_max_limit"));
     assert!(cfg.contains("query_count_max_rows"));
-    assert!(include_str!("../src/query/engine.rs").contains("QRY-130"));
+    assert!(include_str!("../src/query/engine.rs").contains("QRY_130"));
 }
 
 #[test]
@@ -148,8 +149,8 @@ fn api_contract_wave4_conformance() {
     assert!(openapi.contains("API_CONTRACT_VERSION"));
 
     let validator = read_http("src/auth/validator.rs");
-    assert!(validator.contains("AUT-146"));
-    assert!(validator.contains("Access token has expired."));
+    assert!(validator.contains("AUT_146"));
+    assert!(read_http("src/errors/aut.rs").contains("Access token has expired."));
 
     let router = read_http("src/web/router.rs");
     assert!(router.contains("If-Match") || router.contains("IF_MATCH"));
@@ -158,10 +159,10 @@ fn api_contract_wave4_conformance() {
     assert!(router.contains("command_success_meta"));
 
     let dbpool = include_str!("../src/datastore/postgres/dbpool.rs");
-    assert!(dbpool.contains("DAT-012"));
+    assert!(dbpool.contains("DAT_012"));
 
     let middleware = read_http("src/auth/middleware.rs");
-    assert!(middleware.contains("IDM-010"));
+    assert!(middleware.contains("IDM_010"));
     assert!(middleware.contains("128"));
 }
 
@@ -295,7 +296,7 @@ fn arc03_kernel_and_http_crates_split() {
 #[test]
 fn arc04_misconfigured_command_transactions_error() {
     let engine = include_str!("../src/command/engine.rs");
-    assert!(engine.contains("CMD-027"));
+    assert!(engine.contains("CMD_027"));
     assert!(engine.contains("supports_command_transactions"));
     let tx = include_str!("../src/datastore/transaction.rs");
     assert!(tx.contains("enum CommandUnitOfWork"));
@@ -320,21 +321,21 @@ fn cmd_018_used_for_unregistered_command_not_cmd_002() {
     let registry = include_str!("../src/command/registry.rs");
     let router = read_http("src/web/router.rs");
     let payload = include_str!("../src/command/payload.rs");
-    assert!(registry.contains("CMD-018"));
-    assert!(router.contains("CMD-018"));
-    assert!(payload.contains("CMD-002"));
-    assert!(!registry.contains("\"CMD-002\""));
+    assert!(registry.contains("CMD_018"));
+    assert!(router.contains("CMD_018"));
+    assert!(payload.contains("CMD_002"));
+    assert!(!registry.contains("CMD_002"));
 }
 
 #[test]
 fn dx05_startup_wiring_checks_exist() {
     let checks = read_http("src/web/startup_checks.rs");
     assert!(checks.contains("validate_mounted_query_engine"));
-    assert!(checks.contains("APP-020"));
+    assert!(checks.contains("APP_020"));
     let app = read_http("src/web/app_base.rs");
     assert!(app.contains("validate_mounted_query_engine"));
+    assert!(read_http("src/casbin/command_gate.rs").contains("CAS_010"));
     let casbin = read_http("src/web/casbin_layer.rs");
-    assert!(casbin.contains("CAS-010"));
     assert!(casbin.contains("policy_rule_count"));
     assert!(casbin.contains("mounted_namespace_count"));
 }
@@ -348,6 +349,7 @@ fn dx01_command_engine_supports_domain_trait_manual() {
 }
 
 #[test]
+#[ignore = "requires an exp-backend checkout, which is not public"]
 fn arc03_domain_crates_do_not_depend_on_riverbase_http() {
     let exp_backend = exp_backend_root().expect(
         "exp-backend checkout not found (expected api/exp-api next to or under an ancestor of riverbase)",
@@ -409,6 +411,7 @@ fn arc03_kernel_crate_has_no_http_stack_in_tree() {
 }
 
 #[test]
+#[ignore = "requires an exp-backend checkout, which is not public"]
 fn arc03_sample_domain_has_no_http_stack_in_tree() {
     let rfx_bootstrap = exp_backend_root()
         .expect("exp-backend checkout not found")
@@ -423,24 +426,6 @@ fn arc03_sample_domain_has_no_http_stack_in_tree() {
         let stderr = String::from_utf8_lossy(&output.stderr);
         let absent = stdout.trim().is_empty() || stderr.contains("did not match any packages");
         assert!(absent, "rfx_audit must not pull {pkg}:\n{stdout}\n{stderr}");
-    }
-}
-
-#[test]
-fn todo_domain_default_tree_has_no_axum() {
-    for pkg in ["axum", "casbin", "jsonwebtoken"] {
-        let output = Command::new("cargo")
-            .args(["tree", "-p", "todo-domain", "-i", pkg, "--edges", "normal"])
-            .current_dir(workspace_root())
-            .output()
-            .expect("cargo tree todo-domain");
-        let stdout = String::from_utf8_lossy(&output.stdout);
-        let stderr = String::from_utf8_lossy(&output.stderr);
-        let absent = stdout.trim().is_empty() || stderr.contains("did not match any packages");
-        assert!(
-            absent,
-            "todo-domain default features must not pull {pkg}:\n{stdout}\n{stderr}"
-        );
     }
 }
 

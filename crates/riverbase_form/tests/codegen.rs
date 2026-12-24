@@ -4,6 +4,7 @@ use riverbase_form::cli::codegen::codegen_elements;
 use tempfile::TempDir;
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn codegen_emits_schema_entities_and_migration() {
     let elements_dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../../examples/form-app/elements");
