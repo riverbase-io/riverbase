@@ -69,12 +69,14 @@ A coupled process serves commands and queries on one address. Split mode runs th
 
 ## Build
 
-Requires Rust 1.78 or newer and PostgreSQL 14 or newer for the database tests.
+Requires Rust 1.88 or newer, the version the locked dependencies ask for. The tests also need `libpq`, the PostgreSQL client library, to link, and the database tests need PostgreSQL 14 or newer.
 
 ```bash
 cargo build --workspace
 cargo test --workspace
 ```
+
+Some tests are ignored. Each gives its reason, such as an example application that is not included here.
 
 Database tests read `RIVERBASE_DB_URL`. They skip when that variable is unset.
 

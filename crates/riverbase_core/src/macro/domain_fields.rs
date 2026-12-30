@@ -55,19 +55,6 @@ mod domain_ddl_tests {
             );
         }
     }
-
-    #[test]
-    fn todo_example_migration_lists_every_canonical_column() {
-        let sql = include_str!(
-            "../../../../examples/todo-app/domain/migrations/20260506100000_todo_items/up.sql"
-        );
-        for column in DOMAIN_FIELD_COLUMNS {
-            assert!(
-                sql.contains(column),
-                "todo_items up.sql diverged from DOMAIN_FIELD_COLUMNS: missing {column}"
-            );
-        }
-    }
 }
 
 /// Declare a Diesel table with shared domain metadata columns plus table-specific columns.

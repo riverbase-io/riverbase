@@ -67,6 +67,7 @@ fn valid_business_data() -> serde_json::Value {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn large_personal_profile_has_dozens_of_fields() {
     let spec =
         load_element_from_path(&form_app_dir().join("elements/personal_profile.hcl")).unwrap();
@@ -83,6 +84,7 @@ fn large_personal_profile_has_dozens_of_fields() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn large_business_profile_has_dozens_of_fields() {
     let spec =
         load_element_from_path(&form_app_dir().join("elements/business_profile.hcl")).unwrap();
@@ -96,6 +98,7 @@ fn large_business_profile_has_dozens_of_fields() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn compiles_large_element_schemas_with_extensions() {
     let personal =
         load_element_from_path(&form_app_dir().join("elements/personal_profile.hcl")).unwrap();
@@ -110,6 +113,7 @@ fn compiles_large_element_schemas_with_extensions() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn personal_profile_validates_good_payload() {
     let spec =
         load_element_from_path(&form_app_dir().join("elements/personal_profile.hcl")).unwrap();
@@ -117,6 +121,7 @@ fn personal_profile_validates_good_payload() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn personal_profile_rejects_invalid_email() {
     let spec =
         load_element_from_path(&form_app_dir().join("elements/personal_profile.hcl")).unwrap();
@@ -127,6 +132,7 @@ fn personal_profile_rejects_invalid_email() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn personal_profile_rejects_blank_email_constraint() {
     let spec =
         load_element_from_path(&form_app_dir().join("elements/personal_profile.hcl")).unwrap();
@@ -137,6 +143,7 @@ fn personal_profile_rejects_blank_email_constraint() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn personal_profile_element_constraint_postal_when_country() {
     let spec =
         load_element_from_path(&form_app_dir().join("elements/personal_profile.hcl")).unwrap();
@@ -147,6 +154,7 @@ fn personal_profile_element_constraint_postal_when_country() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn business_profile_rejects_negative_revenue_with_employees() {
     let spec =
         load_element_from_path(&form_app_dir().join("elements/business_profile.hcl")).unwrap();
@@ -158,6 +166,7 @@ fn business_profile_rejects_negative_revenue_with_employees() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn comprehensive_form_parses_with_groups_and_constraints() {
     let form =
         load_form_from_path(&form_app_dir().join("forms/comprehensive_application.hcl")).unwrap();
@@ -171,6 +180,7 @@ fn comprehensive_form_parses_with_groups_and_constraints() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn comprehensive_form_compiles_schema_for_all_slots() {
     let form = comprehensive_form();
     let schema = compile_form_schema(&form, &example_elements());
@@ -182,6 +192,7 @@ fn comprehensive_form_compiles_schema_for_all_slots() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn comprehensive_form_accepts_valid_submission() {
     let form = comprehensive_form();
     let elements = example_elements();
@@ -195,6 +206,7 @@ fn comprehensive_form_accepts_valid_submission() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn comprehensive_form_rejects_low_business_revenue_constraint() {
     let form = comprehensive_form();
     let elements = example_elements();
@@ -213,6 +225,7 @@ fn comprehensive_form_rejects_low_business_revenue_constraint() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn comprehensive_form_rejects_schema_constraint_without_personal_name() {
     let form = comprehensive_form();
     let elements = example_elements();
@@ -229,6 +242,7 @@ fn comprehensive_form_rejects_schema_constraint_without_personal_name() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn comprehensive_form_rejects_invalid_tax_id_pattern() {
     let form = comprehensive_form();
     let elements = example_elements();

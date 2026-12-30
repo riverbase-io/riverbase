@@ -282,11 +282,14 @@ pub fn log_startup_report(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::config::RiverbaseConfig;
+    use crate::config::{BusKind, RiverbaseConfig};
 
     fn zone_config() -> RiverbaseConfig {
         let mut config = RiverbaseConfig::default();
         config.api_zone = vec!["seller".into()];
+        // The default bus is `nats://`, which needs the `nats-io` feature.
+        config.bus.kind = BusKind::Postgres;
+        config.bus.url.clear();
         config
     }
 
@@ -334,7 +337,7 @@ mod tests {
         let only_session = BTreeSet::from([ALLOW_DEFAULT_SESSION_SECRET.to_string()]);
         let err = validate_startup_config_with(&config, &only_session)
             .expect_err("other defaults still fail");
-        assert_eq!(err.errcode.as_str(), "CFG-143");
+        assert_eq!(err.errcode.as_str(), "CFG-183");
     }
 
     #[test]

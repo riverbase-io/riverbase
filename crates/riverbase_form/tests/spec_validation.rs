@@ -13,6 +13,7 @@ fn form_app_dir() -> PathBuf {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn validates_example_element_hcl() {
     let path = form_app_dir().join("elements/text_input.hcl");
     let spec = load_element_from_path(&path).expect("element parse");
@@ -24,6 +25,7 @@ fn validates_example_element_hcl() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn validates_example_form_hcl() {
     let path = form_app_dir().join("forms/applicant_info.hcl");
     let spec = load_form_from_path(&path).expect("form parse");
@@ -35,6 +37,7 @@ fn validates_example_form_hcl() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn validates_example_document_hcl() {
     let path = form_app_dir().join("documents/loan_application.hcl");
     let spec = load_document_from_path(&path).expect("document parse");
@@ -58,6 +61,7 @@ fn validates_example_document_hcl() {
 }
 
 #[test]
+#[ignore = "requires examples/form-app, which is not in this repository"]
 fn registers_all_form_app_specs() {
     element_registry().clear();
     form_registry().clear();

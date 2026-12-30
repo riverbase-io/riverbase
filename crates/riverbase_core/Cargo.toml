@@ -80,7 +80,6 @@ tempfile = "3"
 trybuild = "1"
 tokio = { workspace = true }
 riverbase_http = { path = "../riverbase_http" }
-todo-domain = { path = "../../examples/todo-app/domain" }
 
 [lib]
 path = "src/lib.rs"
